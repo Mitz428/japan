@@ -36,9 +36,10 @@ window.StretchMode = (() => {
       width = w;
       height = h;
       const b = mapData.bounds;
-      const padX = Math.min(48, w * 0.1);
-      const padTop = 72;
-      const padBottom = w >= 720 ? 112 : 64;
+      const isMobile = w < 720;
+      const padX = isMobile ? 10 : Math.min(48, w * 0.08);
+      const padTop = isMobile ? 46 : 64;
+      const padBottom = isMobile ? 20 : 104;
       const availW = Math.max(100, w - padX * 2);
       const availH = Math.max(100, h - padTop - padBottom);
       mapScale = Math.min(availW / b.width, availH / b.height);
@@ -233,12 +234,12 @@ window.StretchMode = (() => {
           }
           ctx.closePath();
         }
-        ctx.fillStyle = n.pref.color;
-        ctx.fill();
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.3;
+        ctx.lineWidth = 1.4;
         ctx.lineJoin = 'round';
         ctx.stroke();
+        ctx.fillStyle = n.pref.color;
+        ctx.fill();
         ctx.restore();
       }
 

@@ -48,10 +48,12 @@ window.StackMode = (() => {
       platformY = h - bottomSafe - 24;
       platformW = Math.min(340, Math.max(190, w * 0.58));
 
-      // 北海道の幅が画面幅の約38%になるようにスケーリング（実面積比は維持！）
+      // 北海道の幅が画面幅の約46%（スマホでも大きく見やすく）になるようにスケーリング
       const hokkaido = mapData.prefectures.find((p) => p.id === 1) || mapData.prefectures[0];
       const maxDim = Math.max(hokkaido.bbox.width, hokkaido.bbox.height);
-      const targetHokkaidoPx = Math.min(230, Math.min(w, h) * 0.38);
+      const targetHokkaidoPx = w < 720
+        ? Math.min(240, w * 0.48)
+        : Math.min(260, Math.min(w, h) * 0.42);
       pieceScale = targetHokkaidoPx / Math.max(60, maxDim);
     }
 
@@ -108,9 +110,10 @@ window.StackMode = (() => {
       const dropY = 112;
       const s = pieceScale;
 
-      // 物理ボディ用の凸包頂点（小さすぎる県は最小サイズを少し底上げして安定化）
-      const minScaleBoost = pref.bbox.width * s < 22 ? 22 / (pref.bbox.width * s) : 1;
-      const effScale = s * Math.min(1.6, minScaleBoost);
+      // 物理ボディ用の凸包頂点（小さすぎる県は最小サイズを少し底上げして見やすく安定化）
+      const minPx = width < 720 ? 30 : 26;
+      const minScaleBoost = pref.bbox.width * s < minPx ? minPx / (pref.bbox.width * s) : 1;
+      const effScale = s * Math.min(1.85, minScaleBoost);
 
       const verts = pref.localHull.map((pt) => ({
         x: pt.x * effScale,
@@ -223,8 +226,9 @@ window.StackMode = (() => {
       if (currentPref) {
         const dropY = 112;
         const s = pieceScale;
-        const minScaleBoost = currentPref.bbox.width * s < 22 ? 22 / (currentPref.bbox.width * s) : 1;
-        const effScale = s * Math.min(1.6, minScaleBoost);
+        const minPx = width < 720 ? 30 : 26;
+        const minScaleBoost = currentPref.bbox.width * s < minPx ? minPx / (currentPref.bbox.width * s) : 1;
+        const effScale = s * Math.min(1.85, minScaleBoost);
 
         ctx.save();
         ctx.setLineDash([5, 6]);
@@ -245,13 +249,13 @@ window.StackMode = (() => {
         ctx.shadowBlur = 10;
         ctx.shadowOffsetY = 6;
         drawPrefPolygons(ctx, currentPref, effScale, 0, 0);
-        ctx.fillStyle = currentPref.color;
-        ctx.fill();
-        ctx.shadowColor = 'transparent';
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.4;
         ctx.lineJoin = 'round';
         ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = currentPref.color;
+        ctx.fill();
         ctx.restore();
       }
 
@@ -275,12 +279,12 @@ window.StackMode = (() => {
         ctx.translate(p.body.position.x, p.body.position.y);
         ctx.rotate(p.body.angle);
         drawPrefPolygons(ctx, p.pref, p.scale, p.drawOffsetX, p.drawOffsetY);
-        ctx.fillStyle = p.pref.color;
-        ctx.fill();
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.8;
         ctx.lineJoin = 'round';
         ctx.stroke();
+        ctx.fillStyle = p.pref.color;
+        ctx.fill();
         ctx.restore();
       }
     }

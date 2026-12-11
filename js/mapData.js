@@ -257,11 +257,15 @@ window.MapData = (() => {
         polys.push(coords[0].map(([lon, lat]) => project(lon, lat)));
       } else if (f.geometry.type === 'MultiPolygon') {
         for (const poly of coords) {
-          // 遠い小笠原諸島（東京の緯度31度未満）や極端な離島は表示が小さくなりすぎるため除外
+          // 遠く離れた離島を除外して日本列島本体を画面いっぱいに大きく表示する
           const ring = poly[0];
-          if (id === 13 && ring[0][1] < 33.5) continue;
-          if (id === 46 && ring[0][1] < 29.0) continue;
-          polys.push(ring.map(([lon, lat]) => project(lon, lat)));
+          const lon = ring[0][0];
+          const lat = ring[0][1];
+          if (id === 1 && lon > 146.0) continue; // 北海道の東端離島
+          if (id === 13 && lat < 33.5) continue; // 小笠原諸島など
+          if (id === 46 && lat < 29.0) continue; // 鹿児島の遠方離島
+          if (id === 47 && (lon < 127.2 || lat < 25.8)) continue; // 先島諸島（本島を見やすく）
+          polys.push(ring.map(([lo, la]) => project(lo, la)));
         }
       }
       if (!polys.length) continue;
@@ -285,9 +289,9 @@ window.MapData = (() => {
     const mapH = maxY - minY;
     const scale = 760 / Math.max(mapW, mapH);
 
-    // 沖縄(47)を見やすい位置（日本海側・左下あたり）へ平行移動（縮尺は維持！）
-    const okinawaTargetX = minX + mapW * 0.14;
-    const okinawaTargetY = minY + mapH * 0.42;
+    // 沖縄(47)を日本海側の余白（全体の横幅を広げない位置）へ平行移動（縮尺は維持！）
+    const okinawaTargetX = minX + mapW * 0.22;
+    const okinawaTargetY = minY + mapH * 0.40;
 
     const prefectures = [];
     for (const item of rawItems) {

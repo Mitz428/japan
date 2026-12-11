@@ -12,9 +12,10 @@ window.PeelMode = (() => {
       width = w;
       height = h;
       const b = mapData.bounds;
-      const padX = Math.min(32, w * 0.06);
-      const padTop = 64;
-      const padBottom = w >= 720 ? 104 : 56;
+      const isMobile = w < 720;
+      const padX = isMobile ? 6 : Math.min(32, w * 0.05);
+      const padTop = isMobile ? 42 : 56;
+      const padBottom = isMobile ? 16 : 96;
       const availW = Math.max(100, w - padX * 2);
       const availH = Math.max(100, h - padTop - padBottom);
       mapScale = Math.min(availW / b.width, availH / b.height);
@@ -189,13 +190,14 @@ window.PeelMode = (() => {
         }
 
         drawPolyPath(ctx, it.pref.localPolygons, mapScale * it.scale);
-        ctx.fillStyle = it.pref.color;
-        ctx.fill();
-        ctx.shadowColor = 'transparent';
+        // 先に白枠を描いてから色を塗ることで、沖縄など小さい県の中身が潰れないようにする
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = isHeld ? 2.4 : 1.3;
+        ctx.lineWidth = isHeld ? 3.2 : 1.4;
         ctx.lineJoin = 'round';
         ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = it.pref.color;
+        ctx.fill();
         ctx.restore();
       }
     }

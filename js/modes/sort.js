@@ -12,9 +12,10 @@ window.SortMode = (() => {
 
     function computeMapLayout() {
       const b = mapData.bounds;
-      const padX = Math.min(32, width * 0.06);
-      const padTop = 98;
-      const padBottom = width >= 720 ? 104 : 52;
+      const isMobile = width < 720;
+      const padX = isMobile ? 6 : Math.min(32, width * 0.05);
+      const padTop = isMobile ? 96 : 98;
+      const padBottom = isMobile ? 16 : 104;
       const availW = Math.max(100, width - padX * 2);
       const availH = Math.max(100, height - padTop - padBottom);
       mapScale = Math.min(availW / b.width, availH / b.height);
@@ -45,22 +46,23 @@ window.SortMode = (() => {
       sortKey = key;
       computeMapLayout();
 
-      const padX = Math.min(24, width * 0.04);
-      const padTop = 102;
-      const padBottom = width >= 720 ? 108 : 54;
+      const isMobile = width < 720;
+      const padX = isMobile ? 8 : Math.min(24, width * 0.04);
+      const padTop = isMobile ? 98 : 102;
+      const padBottom = isMobile ? 16 : 108;
       const availW = Math.max(120, width - padX * 2);
       const availH = Math.max(120, height - padTop - padBottom);
 
-      // 画面比率に応じて列数を自動調整（47都道府県がきれいに収まる）
-      const cols = width >= 900 ? 10 : width >= 620 ? 8 : 6;
+      // 画面比率に応じて列数を自動調整（スマホは5列にして1マスを大きく見やすく）
+      const cols = width >= 900 ? 10 : width >= 620 ? 8 : 5;
       const rows = Math.ceil(items.length / cols);
       cellW = availW / cols;
       cellH = availH / rows;
 
-      // 全県おなじ縮尺（北海道が1セルの少し大きめくらいに収まるスケール）
+      // 全県おなじ縮尺（北海道が1セルより少し大きめに収まるスケールで全体を見やすく）
       const hokkaido = mapData.prefectures.find((p) => p.id === 1) || mapData.prefectures[0];
       const hokMax = Math.max(hokkaido.bbox.width, hokkaido.bbox.height);
-      gridScale = Math.min(cellW * 1.18, cellH * 1.18) / Math.max(60, hokMax);
+      gridScale = Math.min(cellW * 1.28, cellH * 1.28) / Math.max(60, hokMax);
 
       if (key === 'japan') {
         for (let i = 0; i < items.length; i++) {
@@ -252,13 +254,13 @@ window.SortMode = (() => {
           }
           ctx.closePath();
         }
-        ctx.fillStyle = it.pref.color;
-        ctx.fill();
-        ctx.shadowColor = 'transparent';
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = isSel ? 2 : 1.1;
+        ctx.lineWidth = isSel ? 2.4 : 1.1;
         ctx.lineJoin = 'round';
         ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = it.pref.color;
+        ctx.fill();
         ctx.restore();
       }
     }
