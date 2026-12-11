@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>にほんを 〇〇する</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-wrap">
+        <span class="title-prefix">にほんを</span>
+        <span id="mode-verb" class="title-verb">はがす</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-btn" aria-label="おとのきりかえ" title="おと">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-photo" class="icon-btn" aria-label="しゃしんをとる" title="しゃしん">
+          <span>📷</span>
+        </button>
+        <button id="btn-reset" class="pill-btn" aria-label="もどす">もどす</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="stage"></canvas>
+
+      <div id="loading" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>にほんを じゅんびちゅう…</p>
+      </div>
+
+      <div id="hint-pill" class="hint-pill">ゆびで さわって ペリペリ はがそう</div>
+      <div id="sort-bar" class="sort-bar hidden" role="group" aria-label="ならびかえ">
+        <button class="sort-chip active" data-sort="japan">にほん</button>
+        <button class="sort-chip" data-sort="big">おおきい</button>
+        <button class="sort-chip" data-sort="small">ちいさい</button>
+        <button class="sort-chip" data-sort="aiueo">あいうえお</button>
+        <button class="sort-chip" data-sort="north">きたから</button>
+      </div>
+      <div id="pref-badge" class="pref-badge" aria-live="polite"></div>
+      <div id="score-badge" class="score-badge hidden">つんだかず <strong id="score-num">0</strong></div>
+      <div id="toast" class="toast"></div>
+    </main>
+
+    <nav class="mode-bar" aria-label="あそびをえらぶ">
+      <button class="mode-btn active" data-mode="peel">
+        <span class="mode-emoji">🩹</span>
+        <span class="mode-label">はがす</span>
+      </button>
+      <button class="mode-btn" data-mode="stack">
+        <span class="mode-emoji">🧱</span>
+        <span class="mode-label">つむ</span>
+      </button>
+      <button class="mode-btn" data-mode="stretch">
+        <span class="mode-emoji">〰️</span>
+        <span class="mode-label">のばす</span>
+      </button>
+      <button class="mode-btn" data-mode="sort">
+        <span class="mode-emoji">📏</span>
+        <span class="mode-label">ならべる</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 物理演算ライブラリ (Matter.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/mapData.js"></script>
+  <script src="js/modes/peel.js"></script>
+  <script src="js/modes/stack.js"></script>
+  <script src="js/modes/stretch.js"></script>
+  <script src="js/modes/sort.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
