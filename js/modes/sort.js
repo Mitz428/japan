@@ -14,8 +14,8 @@ window.SortMode = (() => {
       const b = mapData.bounds;
       const isMobile = width < 720;
       const padX = isMobile ? 6 : Math.min(32, width * 0.05);
-      const padTop = isMobile ? 62 : 66;
-      const padBottom = isMobile ? 62 : 146;
+      const padTop = isMobile ? 42 : 56;
+      const padBottom = isMobile ? 16 : 96;
       const availW = Math.max(100, width - padX * 2);
       const availH = Math.max(100, height - padTop - padBottom);
       mapScale = Math.min(availW / b.width, availH / b.height);
