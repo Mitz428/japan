@@ -15,7 +15,14 @@
   const soundIcon = document.getElementById('sound-icon');
   const btnPhoto = document.getElementById('btn-photo');
   const btnReset = document.getElementById('btn-reset');
+  const photoModal = document.getElementById('photo-modal');
+  const photoPreviewImg = document.getElementById('photo-preview-img');
+  const btnPhotoShare = document.getElementById('btn-photo-share');
+  const btnPhotoClose = document.getElementById('btn-photo-close');
   const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+  let lastPhotoBlob = null;
+  let lastPhotoFilename = 'nihon.png';
+  let lastPhotoUrl = null;
 
   let stageW = 1, stageH = 1, dpr = 1;
   let currentMode = null;
@@ -170,6 +177,35 @@
     if (next) window.SoundFX.switchMode();
   });
 
+  function closePhotoModal() {
+    photoModal.classList.add('hidden');
+  }
+
+  btnPhotoClose.addEventListener('click', closePhotoModal);
+  photoModal.addEventListener('click', (e) => {
+    if (e.target === photoModal) closePhotoModal();
+  });
+
+  btnPhotoShare.addEventListener('click', async () => {
+    if (!lastPhotoBlob) return;
+    const file = new File([lastPhotoBlob], lastPhotoFilename, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: `にほんを ${currentMode ? currentMode.verb : ''}`
+        });
+        showToast('ほぞん・シェアしたよ！');
+        closePhotoModal();
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    // Web Share 非対応時のフォールバック
+    showToast('しゃしんを ながおしして ほぞんしてね！');
+  });
+
   // しゃしん（記念カードPNG保存）
   btnPhoto.addEventListener('click', () => {
     window.SoundFX.unlock();
@@ -211,15 +247,34 @@
     octx.textAlign = 'right';
     octx.fillText(dateStr, pad + stageW - 4, pad + stageH + 40);
 
-    try {
-      const link = document.createElement('a');
-      link.download = `nihon-${currentModeKey}-${Date.now()}.png`;
-      link.href = out.toDataURL('image/png');
-      link.click();
-      showToast('しゃしんを ほぞんしたよ！');
-    } catch (err) {
-      showToast('ほぞんに しっぱいしました');
-    }
+    const filename = `nihon-${currentModeKey}-${Date.now()}.png`;
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches ||
+      /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    out.toBlob((blob) => {
+      if (!blob) {
+        showToast('ほぞんに しっぱいしました');
+        return;
+      }
+      if (lastPhotoUrl) URL.revokeObjectURL(lastPhotoUrl);
+      lastPhotoBlob = blob;
+      lastPhotoFilename = filename;
+      lastPhotoUrl = URL.createObjectURL(blob);
+
+      if (isTouchDevice) {
+        // スマホ（特にiOS Safari）はプレビュー表示＋共有シート＆長押し保存で確実に保存できる
+        photoPreviewImg.src = lastPhotoUrl;
+        photoModal.classList.remove('hidden');
+      } else {
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = lastPhotoUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('しゃしんを ほぞんしたよ！');
+      }
+    }, 'image/png');
   });
 
   window.addEventListener('resize', resizeCanvas);

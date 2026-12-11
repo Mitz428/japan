@@ -48,6 +48,18 @@
       <div id="toast" class="toast"></div>
     </main>
 
+    <!-- スマホ用 しゃしんプレビューモーダル -->
+    <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-label="しゃしんプレビュー">
+      <div class="photo-modal-card">
+        <img id="photo-preview-img" class="photo-preview-img" alt="つくった にほんの しゃしん" />
+        <p class="photo-modal-tip">しゃしんを ながおし しても ほぞんできるよ</p>
+        <div class="photo-modal-actions">
+          <button id="btn-photo-share" class="modal-primary-btn">ほぞん・おくる</button>
+          <button id="btn-photo-close" class="modal-secondary-btn">とじる</button>
+        </div>
+      </div>
+    </div>
+
     <nav class="mode-bar" aria-label="あそびをえらぶ">
       <button class="mode-btn active" data-mode="peel">
         <span class="mode-emoji">🩹</span>
