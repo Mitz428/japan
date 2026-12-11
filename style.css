@@ -159,7 +159,7 @@ html, body {
 
 .pref-badge {
   position: absolute;
-  bottom: 16px;
+  bottom: 10px;
   left: 50%;
   transform: translateX(-50%) translateY(12px);
   background: var(--ink);
@@ -209,7 +209,7 @@ html, body {
 /* Sort Bar */
 .sort-bar {
   position: absolute;
-  top: 50px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;

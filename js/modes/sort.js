@@ -14,8 +14,8 @@ window.SortMode = (() => {
       const b = mapData.bounds;
       const isMobile = width < 720;
       const padX = isMobile ? 6 : Math.min(32, width * 0.05);
-      const padTop = isMobile ? 96 : 98;
-      const padBottom = isMobile ? 16 : 104;
+      const padTop = isMobile ? 62 : 66;
+      const padBottom = isMobile ? 62 : 146;
       const availW = Math.max(100, width - padX * 2);
       const availH = Math.max(100, height - padTop - padBottom);
       mapScale = Math.min(availW / b.width, availH / b.height);
@@ -48,8 +48,8 @@ window.SortMode = (() => {
 
       const isMobile = width < 720;
       const padX = isMobile ? 8 : Math.min(24, width * 0.04);
-      const padTop = isMobile ? 98 : 102;
-      const padBottom = isMobile ? 16 : 108;
+      const padTop = isMobile ? 62 : 68;
+      const padBottom = isMobile ? 62 : 146;
       const availW = Math.max(120, width - padX * 2);
       const availH = Math.max(120, height - padTop - padBottom);
 
@@ -267,7 +267,7 @@ window.SortMode = (() => {
 
     return {
       verb: 'ならべる',
-      hint: 'うえの ボタンで ならびかえて みてね',
+      hint: '',
       showScore: false,
       showSortBar: true,
       setSortKey,

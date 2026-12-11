@@ -92,7 +92,7 @@
     setTimeout(() => verbEl.classList.remove('pop'), 220);
 
     hintEl.textContent = currentMode.hint;
-    hintEl.style.opacity = '1';
+    hintEl.style.opacity = currentMode.hint ? '1' : '0';
     scoreBadgeEl.classList.toggle('hidden', !currentMode.showScore);
     sortBarEl.classList.toggle('hidden', !currentMode.showSortBar);
 
@@ -158,7 +158,7 @@
     window.SoundFX.switchMode();
     if (currentMode) {
       currentMode.reset();
-      hintEl.style.opacity = '1';
+      hintEl.style.opacity = currentMode.hint ? '1' : '0';
     }
   });
 

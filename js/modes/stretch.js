@@ -37,9 +37,9 @@ window.StretchMode = (() => {
       height = h;
       const b = mapData.bounds;
       const isMobile = w < 720;
-      const padX = isMobile ? 10 : Math.min(48, w * 0.08);
-      const padTop = isMobile ? 46 : 64;
-      const padBottom = isMobile ? 20 : 104;
+      const padX = isMobile ? 6 : Math.min(32, w * 0.05);
+      const padTop = isMobile ? 42 : 56;
+      const padBottom = isMobile ? 16 : 96;
       const availW = Math.max(100, w - padX * 2);
       const availH = Math.max(100, h - padTop - padBottom);
       mapScale = Math.min(availW / b.width, availH / b.height);
